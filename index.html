@@ -6,54 +6,54 @@
         <title>focusbox</title>
         <link rel="stylesheet" href="style.css">
     </head>
-    <main class="box">
-        <h1>focusbox</h1>
-
-        <p id="status" class="status">Ready</p>
-
-        <div class="modes">
-            <button id="mode-work" class="active">Study (25:00)</button>
-            <button id="mode-break">Break (5:00)</button>
-        </div>
-
-        <div id="timer" class="timer">25:00</div>
-
-        <div class="controls">
-            <button id="btn-start">Start</button>
-            <button id="btn-pause">Pause</button>
-            <button id="btn-reset">Reset</button>
-            <button id="btn-add-min" type="button">+1m</button>
-        </div>
-
-        <div class="progress-track">
-            <div id="progress-fill" class="progress-fill"></div>
-        </div>
-
-        <div class="stats-row">
-            <p class="stats">Completed sessions: <span id="session-count"></span></p>
-            <button id="btn-clear" type="button">Clear</button>
-        </div>
-
-        <div class="custom-times">
-            <label>
-                Study
-                <input id="input-work" type="number" min="1" max="90" value="25">
-            </label>
-            <label>
-                Break
-                <input id="input-break" type="number" min="1" max="60" value="5">
-            </label>
-            <button id="btn-apply" type="button">Apply</button>
-        </div>
-
-        <label class="auto-row">
-            <input id="auto-switch" type="checkbox">
-            Auto-switch mode on finish
-        </label>
-
-        <p class="last-session">Last session: <span id="last-session">none</span></p>
-    </main>
     <body>
-        <script src="app.js"></script>
+        <main class="box">
+            <h1>focusbox</h1>
+
+            <p id="status" class="status">Ready</p>
+
+            <div class="modes">
+                <button id="mode-work" class="active" type="button">Study (25:00)</button>
+                <button id="mode-break" type="button">Break (5:00)</button>
+            </div>
+
+            <div id="timer" class="timer">25:00</div>
+
+            <div class="controls">
+                <button id="btn-start" type="button">Start</button>
+                <button id="btn-pause" type="button">Pause</button>
+                <button id="btn-reset" type="button">Reset</button>
+                <button id="btn-add-min" type="button">+1m</button>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div class="stats-row">
+                <p class="stats">Completed sessions: <span id="session-count"></span></p>
+                <button id="btn-clear" type="button">Clear</button>
+            </div>
+
+            <div class="custom-times">
+                <label>
+                    Study
+                    <input id="input-work" type="number" min="1" max="90" value="25">
+                </label>
+                <label>
+                    Break
+                    <input id="input-break" type="number" min="1" max="60" value="5">
+                </label>
+                <button id="btn-apply" type="button">Apply</button>
+            </div>
+
+            <label class="auto-row">
+                <input id="auto-switch" type="checkbox">
+                Auto-switch mode on finish
+            </label>
+
+            <p class="last-session">Last session: <span id="last-session">none</span></p>
+        </main>
+            <script src="app.js"></script>
     </body>
 </html>
