@@ -16,3 +16,16 @@ let durations = {
 let timeLeft = durations[mode];
 let intervalId = null;
 let completedSessions = 0;
+
+function updateDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    const formatted = 
+        String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+
+    timerEl.textContent = formatted;
+    document.title = `${formatted} - focusbox`;
+
+}
+
+updateDisplay();
