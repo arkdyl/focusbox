@@ -12,6 +12,7 @@ const inputWork = document.getElementById("input-work");
 const inputBreak = document.getElementById("input-break");
 const btnApply = document.getElementById("btn-apply");
 const btnClear = document.getElementById("btn-clear");
+const progressFill = document.getElementById("progress-fill");
 
 let mode = "work";
 let durations = {
@@ -31,9 +32,10 @@ function updateDisplay() {
 
     timerEl.textContent = formatted;
     document.title = `${formatted} - focusbox`;
-
+    updateProgress();
 }
 
+syncModeClass();
 updateDisplay();
 
 function stopTimer() {
@@ -73,6 +75,7 @@ btnReset.addEventListener("click", resetTimer);
 function switchMode(newMode) {
     stopTimer();
     mode = newMode;
+    syncModeClass();
     timeLeft = durations[mode];
 
     btnModeWork.classList.toggle("active", mode === "work");
@@ -155,4 +158,17 @@ document.addEventListener("keydown", (e) => {
         resetTimer();
         setStatus("Reset");
     }
-});;
+});
+
+function updateProgress() {
+    if (!progressFill) return;
+    const total = durations[mode] || 1;
+    const pct = Math.max(0, Math.min(100, (timeLeft / total) * 100));
+    progressFill.style.width = pct + "%";
+}
+
+function syncModeClass() {
+    if (!boxEl) return;
+    boxEl.classList.remove("mode-work", "mode-break");
+    boxEl.classList.add(mode === "work" ? "mode-work" : "mode-break");
+}
