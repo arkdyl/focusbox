@@ -16,6 +16,8 @@ const progressFill = document.getElementById("progress-fill");
 const btnAddMin = document.getElementById("btn-add-min");
 const lastSessionEl = document.getElementById("last-session");
 const savedLast = localStorage.getItem("lastSession");
+const autoSwitchEl = document.getElementById("auto-switch");
+
 
 let mode = "work";
 let durations = {
@@ -55,11 +57,7 @@ function startTimer() {
             updateDisplay();
         } else {
             stopTimer();
-            if (mode === "work") {
-                completedSessions++;
-                sessionCountEl.textContent = completedSessions;
-            }
-            alert(mode === "work" ? "Session complete! Time for a break." : "Break is over! Back to studying.");
+            handleTimerFinished();
         }
     }, 1000);
 }
@@ -202,7 +200,7 @@ function playCompletionSound(mode) {
 
 if (btnAddMin) {
     btnAddMin.addEventListener("click", () => {
-        remainingSeconds += 60;
+        timeLeft += 60;
         updateDisplay();
         setStatus("Added 1 minute");
     });
@@ -215,4 +213,27 @@ function saveLastSession(label) {
 
 if (savedLast && lastSessionEl) {
     lastSessionEl.textContent = savedLast;
+}
+
+function handleTimerFinished() {
+    const finishedMode = mode;
+    playCompletionSound(finishedMode);
+    if (finishedMode === "work") {
+        completedSessions += 1;
+        localStorage.setItem("completedSessions", String(completedSessions));
+        sessionCountEl.textContent = String(completedSessions);
+        const mins = Math.round(durations.work / 60);
+        saveLastSession("Study " + mins + "m");
+        setStatus("Session complete! Break time.");
+    } else {
+        const mins = Math.round(durations.break / 60);
+        saveLastSession("Break " + mins + "m");
+        setStatus("Break finished! Ready to study.");
+    }
+
+    if (autoSwitchEl && autoSwitchEl.checked) {
+        const nextMode = finishedMode === "work" ? "break" : "work";
+        switchMode(nextMode);
+        startTimer();
+    }
 }
