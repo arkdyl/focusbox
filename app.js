@@ -172,3 +172,27 @@ function syncModeClass() {
     boxEl.classList.remove("mode-work", "mode-break");
     boxEl.classList.add(mode === "work" ? "mode-work" : "mode-break");
 }
+
+function playTone(freq, durationSec) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "square";
+    osc.frequency.value = freq;
+    gain.gain.value = 0.05;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + durationSec);
+}
+
+function playCompletionSound(mode) {
+    if (mode === "work") {
+        playTone(520, 0.22);
+    } else {
+        playTone(660, 0.14);
+        setTimeout(() => playTone(880, 0.18), 170);
+    }
+}
