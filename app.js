@@ -8,6 +8,10 @@ const btnModeWork = document.getElementById("mode-work");
 const btnModeBreak = document.getElementById("mode-break");
 const boxEl = document.querySelector(".box");
 const statusEl = document.getElementById("status");
+const inputWork = document.getElementById("input-work");
+const inputBreak = document.getElementById("input-break");
+const btnApply = document.getElementById("btn-apply");
+
 
 let mode = "work";
 let durations = {
@@ -116,3 +120,14 @@ if (boxEl) {
         boxEl.style.transform = "rotateY(0deg) rotateX(0deg)";
     });
 }
+
+btnApply.addEventListener("click", () => {
+    const workMin = Math.min(90, Math.max(1, Number(inputWork.value) || 25));
+    const breakMin = Math.min(60, Math.max(1, Number(inputBreak.value) || 5));
+    durations.work = workMin * 60;
+    durations.break = breakMin * 60;
+    btnModeWork.textContent = `Study (${String(workMin).padStart(2, "0")}:00)`;
+    btnModeBreak.textContent = `Break (${String(breakMin).padStart(2, "0")}:00)`;
+    resetTimer();
+    setStatus("Durations updated");
+});
