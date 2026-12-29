@@ -14,6 +14,8 @@ const btnApply = document.getElementById("btn-apply");
 const btnClear = document.getElementById("btn-clear");
 const progressFill = document.getElementById("progress-fill");
 const btnAddMin = document.getElementById("btn-add-min");
+const lastSessionEl = document.getElementById("last-session");
+const savedLast = localStorage.getItem("lastSession");
 
 let mode = "work";
 let durations = {
@@ -204,4 +206,13 @@ if (btnAddMin) {
         updateDisplay();
         setStatus("Added 1 minute");
     });
+}
+
+function saveLastSession(label) {
+    localStorage.setItem("lastSession", label);
+    if (lastSessionEl) lastSessionEl.textContent = label;
+}
+
+if (savedLast && lastSessionEl) {
+    lastSessionEl.textContent = savedLast;
 }
