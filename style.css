@@ -39,3 +39,28 @@ h1 {
     color: #aaa;
     margin-top: 1rem;
 }
+
+.modes, .controls {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+button {
+    font-family: monospace;
+    background: #222;
+    color: #eee;
+    border: 1px solid #555;
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #333;
+}
+
+button.active {
+    background: #eee;
+    color: #111;
+}
