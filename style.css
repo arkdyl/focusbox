@@ -62,3 +62,48 @@ button:active {
 button.active {
     box-shadow: 0 4px 0 #8f8f8f;
 }
+
+.status {
+    min-height: 1.2rem;
+    font-size: 0.85rem;
+    color: #9e9e9e;
+    margin-bottom: 1rem;
+}
+
+.custom-times {
+    display: flex;
+    gap: 0.4rem;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    color: #b5b5b5;
+}
+
+.custom-times label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: left;
+}
+
+.custom-times input {
+    width: 58px;
+    font-family: monospace;
+    background: #0c0c0c;
+    color: #eee;
+    border: 1px solid #4a4a4a;
+    padding: 0.35rem;
+}
+
+.stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.stats-row .stats {
+    margin-top: 0;
+}
