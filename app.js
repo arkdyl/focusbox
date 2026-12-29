@@ -103,3 +103,16 @@ function playBeep() {
     osc.start();
     osc.stop(ctx.currentTime + 0.22);
 }
+
+if (boxEl) {
+    boxEl.addEventListener("mousemove", (e) => {
+        const rect = boxEl.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        boxEl.style.transform = `rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg)`;
+    });
+
+    boxEl.addEventListener("mouseleave", () => {
+        boxEl.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+}
