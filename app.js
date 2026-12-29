@@ -55,3 +55,11 @@ function startTimer() {
 
 btnStart.addEventListener("click", startTimer);
 btnPause.addEventListener("click", stopTimer);
+
+function resetTimer() {
+    stopTimer();
+    timeLeft = durations[mode];
+    updateDisplay();
+}
+
+btnReset.addEventListener("click", resetTimer);
