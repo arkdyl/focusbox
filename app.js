@@ -13,6 +13,7 @@ const inputBreak = document.getElementById("input-break");
 const btnApply = document.getElementById("btn-apply");
 const btnClear = document.getElementById("btn-clear");
 const progressFill = document.getElementById("progress-fill");
+const btnAddMin = document.getElementById("btn-add-min");
 
 let mode = "work";
 let durations = {
@@ -195,4 +196,12 @@ function playCompletionSound(mode) {
         playTone(660, 0.14);
         setTimeout(() => playTone(880, 0.18), 170);
     }
+}
+
+if (btnAddMin) {
+    btnAddMin.addEventListener("click", () => {
+        remainingSeconds += 60;
+        updateDisplay();
+        setStatus("Added 1 minute");
+    });
 }
