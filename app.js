@@ -138,3 +138,21 @@ btnClear.addEventListener("click", () => {
     sessionCountEl.textContent = "0";
     setStatus("Session counter cleared");
 })
+
+document.addEventListener("keydown", (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag === "INPUT") return;
+    if (e.code === "Space") {
+        e.preventDefault();
+        if (intervalId !== null) {
+            stopTimer();
+            setStatus("Paused");
+        } else {
+            startTimer();
+            setStatus("Running");
+        }
+    } else if (e.key === "r" || e.key === "R") {
+        resetTimer();
+        setStatus("Reset");
+    }
+});;
