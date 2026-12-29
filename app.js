@@ -77,3 +77,6 @@ function switchMode(newMode) {
 
 btnModeWork.addEventListener("click", () => switchMode("work"));
 btnModeBreak.addEventListener("click", () => switchMode("break"));
+
+completedSessions = Number(localStorage.getItem("completedSessions")) || 0;
+sessionCountEl.textContent = completedSessions;
