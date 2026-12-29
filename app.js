@@ -29,3 +29,29 @@ function updateDisplay() {
 }
 
 updateDisplay();
+
+function stopTimer() {
+    clearInterval(intervalId);
+    intervalId = null;
+}
+
+function startTimer() {
+    if (intervalId !== null) return;
+
+    intervalId = setInterval(() => {
+        if (timeLeft > 0) {
+            timeLeft--;
+            updateDisplay();
+        } else {
+            stopTimer();
+            if (mode === "work") {
+                completedSessions++;
+                sessionCountEl.textContent = completedSessions;
+            }
+            alert(mode === "work" ? "Session complete! Time for a break." : "Break is over! Back to studying.");
+        }
+    }, 1000);
+}
+
+btnStart.addEventListener("click", startTimer);
+btnPause.addEventListener("click", stopTimer);
