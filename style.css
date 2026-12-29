@@ -5,21 +5,17 @@
 }
 
 body {
-    font-family: monospace;
-    background-color: #111;
-    color: #eee;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+    perspective: 900px;
 }
 
 .box {
-    border: 1px solid #444;
-    padding: 2rem;
-    width: 100%;
-    max-width: 360px;
-    text-align: center;
+    background: #171717;
+    border: 1px solid #4a4a4a;
+    box-shadow:
+        0 10px 0 #0b0b0b,
+        0 24px 40px rgba(0, 0, 0, 0.65);
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
 }
 
 h1 {
