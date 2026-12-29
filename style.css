@@ -160,3 +160,14 @@ button.active {
     color: #8c8c8c;
     margin-top: 0.5rem;
 }
+
+.box.mode-work {
+    border-color: #6b6b6b;
+}
+
+.box.mode-break {
+    border-color: #4a5a52;
+    box-shadow:
+        0 10px 0 #090d0b,
+        0 24px 40px rgba(0, 0, 0, 0.65);
+}
