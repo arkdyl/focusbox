@@ -11,7 +11,7 @@ const statusEl = document.getElementById("status");
 const inputWork = document.getElementById("input-work");
 const inputBreak = document.getElementById("input-break");
 const btnApply = document.getElementById("btn-apply");
-
+const btnClear = document.getElementById("btn-clear");
 
 let mode = "work";
 let durations = {
@@ -131,3 +131,10 @@ btnApply.addEventListener("click", () => {
     resetTimer();
     setStatus("Durations updated");
 });
+
+btnClear.addEventListener("click", () => {
+    completedSessions = 0;
+    localStorage.removeItem("completedSessions");
+    sessionCountEl.textContent = "0";
+    setStatus("Session counter cleared");
+})
