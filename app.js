@@ -63,3 +63,17 @@ function resetTimer() {
 }
 
 btnReset.addEventListener("click", resetTimer);
+
+function switchMode(newMode) {
+    stopTimer();
+    mode = newMode;
+    timeLeft = durations[mode];
+
+    btnModeWork.classList.toggle("active", mode === "work");
+    btnModeBreak.classList.toggle("active", mode === "break");
+
+    updateDisplay();
+}
+
+btnModeWork.addEventListener("click", () => switchMode("work"));
+btnModeBreak.addEventListener("click", () => switchMode("break"));
