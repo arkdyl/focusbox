@@ -80,3 +80,5 @@ btnModeBreak.addEventListener("click", () => switchMode("break"));
 
 completedSessions = Number(localStorage.getItem("completedSessions")) || 0;
 sessionCountEl.textContent = completedSessions;
+
+localStorage.setItem("completedSessions", completedSessions);
