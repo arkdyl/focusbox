@@ -15,16 +15,7 @@ body {
     perspective: 900px;
     flex-direction: column;
     padding: 1.5rem 1rem;
-}
-
-.box {
-    border: 1px solid #4a4a4a;
-    padding: 2rem;
-    width: 100%;
-    max-width: 360px;
-    text-align: center;
-    transform-style: preserve-3d;
-    transition: transform 0.15s ease-out;
+    --bg-page: #111;
     --box-bg: #171717;
     --box-surface: #0c0c0c;
     --box-btn: #222;
@@ -35,15 +26,12 @@ body {
     --box-accent: #cfcfcf;
     --box-shadow-hard: #090909;
 
-    background: var(--box-bg);
+    background-color: var(--bg-page);
     color: var(--box-fg);
-    border-color: var(--box-border);
-    box-shadow:
-        0 10px 0 var(--box-shadow-hard),
-        0 24px 40px rgba(0, 0, 0, 0.65);
 }
 
-.box[data-theme="catppuccin"] {
+body[data-theme="catppuccin"] {
+    --bg-page: #11111b;
     --box-bg: #1e1e2e;
     --box-surface: #181825;
     --box-btn: #313244;
@@ -55,7 +43,8 @@ body {
     --box-shadow-hard: #11111b;
 }
 
-.box[data-theme="latte"] {
+body[data-theme="latte"] {
+    --bg-page: #dce0e8;
     --box-bg: #eff1f5;
     --box-surface: #e6e9ef;
     --box-btn: #dce0e8;
@@ -64,19 +53,37 @@ body {
     --box-muted: #6c6f85;
     --box-border: #8839ef;
     --box-accent: #8839ef;
-    --box-shadow-hard: #bcc0cc;
+    --box-shadow-hard: #bcc6cc;
 }
 
-.box[data-theme="dracula"] {
+body[data-theme="dracula"] {
+    --bg-page: #191a21;
     --box-bg: #282a36;
     --box-surface: #21222c;
     --box-btn: #44475a;
     --box-btn-hover: #565970;
-    --box-fg: #f8f8f2;
+    --box-fg : #f8f8f2;
     --box-muted: #bd93f9;
     --box-border: #bd93f9;
     --box-accent: #ff79c6;
-    --box-shadow-hard: #191a21;    
+    --box-shadow-hard: #191a21;
+}
+
+.box {
+    border: 1px solid #4a4a4a;
+    padding: 2rem;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
+
+    background: var(--box-bg);
+    color: var(--box-fg);
+    border-color: var(--box-border);
+    box-shadow:
+        0 10px 0 var(--box-shadow-hard),
+        0 24px 40px rgba(0, 0, 0, 0.65);
 }
 
 h1 {
@@ -211,10 +218,14 @@ h1 {
 }
 
 .theme-bar {
+    position: fixed;
+    top: 14px;
+    right: 14px;
     display: flex;
-    gap: 8px;
-    justify-content: center;
-    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 0;
+    z-index: 10;
 }
 
 .theme-btn {

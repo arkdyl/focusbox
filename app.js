@@ -229,9 +229,7 @@ function handleTimerFinished() {
 function applyTheme(theme) {
     const safeTheme = ALLOWED_THEMES.includes(theme) ? theme : "default";
 
-    if (boxEl) {
-        boxEl.dataset.theme = safeTheme;
-    }
+    document.body.dataset.theme = safeTheme;
 
     themeButtons.forEach((btn) => {
         const isSelected = btn.dataset.theme === safeTheme;
