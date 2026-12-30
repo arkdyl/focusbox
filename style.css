@@ -171,3 +171,24 @@ button.active {
         0 10px 0 #090d0b,
         0 24px 40px rgba(0, 0, 0, 0.65);
 }
+
+.theme-bar {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.theme-btn {
+    padding: 6px 12px;
+    border: 1px solid #3a3a3a;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-btn.is-active {
+    border-color: currentColor;
+    font-weight: 600;
+}
