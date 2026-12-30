@@ -12,8 +12,11 @@ Live demo: https://arkdyl.github.io/focusbox/
 - **Subtle 3D presentation:** Pointer-driven tilt on `.box` plus border and shadow accents that change slightly between study and break modes.
 - **Auto-switch:** Optional checkbox to automatically move to the next mode and start the timer when a countdown finishes.
 - **Audio feedback:** Web audio API square-wave tones with different signals for completed study and break sessions.
-- **Persistence:** Stores completed session count and the last completed session label in `localStorage`, with a `Clear` button to reset the counter.
+- **Persistence:** Stores completed session count, last completed session label, active theme and notification preference in `localStorage`, with a `Clear` button to reset the counter.
 - **Keyboard shortcuts:** `Space` toggles start/pause and `R` resets the timer (ignored while typing inside an `input`).
+- **Themes:** Fixed top-right switcher with `Default`, `Catppuccin`, `Latte` and `Dracula` palettes applied on `body[data-theme]`, so both the page backdrop and `.box` stay in sync.
+- **Desktop notifications:** Optional checkbox using the Notification API to alert when a study or break session finishes.
+
 
 ## Running locally
 
@@ -27,9 +30,10 @@ cd focusbox
 
 - Clicking `+1m` extends `timeLeft` past the initial `durations[mode]` value, so the progress bar stays clamped at 100% until the countdown drops back below the configured duration.
 - Audio playback relies on browser `AudioContext` support and user interaction policies.
+- Desktop notifications require browser permission and generally work reliably over HTTP/HTTPS (such as GitHub Pages or a local server), rather than `file://`
 
 ## Credits
-- Built by `arkdyl` (binarek) for Voyage using html, js and css.
+- Built by `arkdyl` (binarek) for Voyage using HTML, JavaScript and CSS.
 
 ## License
 
