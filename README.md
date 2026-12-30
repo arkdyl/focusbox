@@ -4,6 +4,13 @@ Minimalist 3D-styled Pomodoro and study timer built with plain HTML, CSS and Jav
 
 Live demo: https://arkdyl.github.io/focusbox/
 
+## Screenshots
+
+![normaltheme](screenshots/1.png)
+![catppuccintheme](screenshots/2.png)
+![lattetheme](screenshots/3.png)
+![draculatheme](screenshots/4.png)
+
 ## Features
 
 - **Study and Break modes:** Switch between `Study (25:00)` and `Break (5:00)` or set custom lengths (`1-90` minutes for study, `1-60` minutes for break) and apply them with `Apply` button.
@@ -35,6 +42,8 @@ cd focusbox
 ## Credits
 - Built by `arkdyl` (binarek) for Voyage using HTML, JavaScript and CSS.
 
-## License
+## AI Usage
+No AI was used in writing or building this project. (none)
 
+## License
 MIT License. See `LICENSE`.
