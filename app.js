@@ -20,7 +20,7 @@ const autoSwitchEl = document.getElementById("auto-switch");
 const themeButtons = document.querySelectorAll(".theme-btn[data-theme]");
 const THEME_KEY = "focusbox_theme";
 const ALLOWED_THEMES = ["default", "catppuccin", "latte", "dracula"];
-
+const notifyEnabledEl = document.getElementById("notify-enabled");
 
 let mode = "work";
 let durations = {
@@ -249,3 +249,9 @@ themeButtons.forEach((btn) => {
     });
 });
 
+function sendDesktopNotification(title, body) {
+    if (!("Notification" in window)) return;
+    if (Notification.permission !== "granted") return;
+
+    new Notification(title, {body});
+}
