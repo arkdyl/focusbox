@@ -17,6 +17,9 @@ const btnAddMin = document.getElementById("btn-add-min");
 const lastSessionEl = document.getElementById("last-session");
 const savedLast = localStorage.getItem("lastSession");
 const autoSwitchEl = document.getElementById("auto-switch");
+const themeButtons = document.querySelectorAll(".theme-btn[data-theme]");
+const THEME_KEY = "focusbox_theme";
+const ALLOWED_THEMES = ["default", "catpuccin", "latte", "dracula"];
 
 
 let mode = "work";
@@ -222,3 +225,28 @@ function handleTimerFinished() {
         startTimer();
     }
 }
+
+function applyTheme(theme) {
+    const safeTheme = ALLOWED_THEMES.includes(theme) ? theme : "default";
+
+    if (boxEl) {
+        boxEl.dataset.theme = safeTheme;
+    }
+
+    themeButtons.forEach((btn) => {
+        const isSelected = btn.dataset.theme === safeTheme;
+        btn.classList.toggle("is-active", isSelected);
+        btn.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    localStorage.setItem(THEME_KEY, safeTheme);
+}
+
+const savedTheme = localStorage.getItem(THEME_KEY) || "default";
+applyTheme(savedTheme);
+
+themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.theme);
+    });
+});
