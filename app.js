@@ -21,6 +21,9 @@ const themeButtons = document.querySelectorAll(".theme-btn[data-theme]");
 const THEME_KEY = "focusbox_theme";
 const ALLOWED_THEMES = ["default", "catppuccin", "latte", "dracula"];
 const notifyEnabledEl = document.getElementById("notify-enabled");
+const NOTIFY_KEY = "focusbox_notify";
+
+
 
 let mode = "work";
 let durations = {
@@ -206,6 +209,15 @@ if (savedLast && lastSessionEl) {
 function handleTimerFinished() {
     const finishedMode = mode;
     playCompletionSound(finishedMode);
+    
+    if (notifyEnabledEl && notifyEnabledEl.checked) {
+        if (finishedMode === "work") {
+            sendDesktopNotification("focusbox", "Study session complete. It's time for a break!")
+        } else {
+            sendDesktopNotification("focusbox", "Break finished. Ready to study!")
+        }
+    }
+
     if (finishedMode === "work") {
         completedSessions += 1;
         localStorage.setItem("completedSessions", String(completedSessions));
@@ -253,5 +265,33 @@ function sendDesktopNotification(title, body) {
     if (!("Notification" in window)) return;
     if (Notification.permission !== "granted") return;
 
-    new Notification(title, {body});
+    new Notification(title, { body });
+}
+
+if (notifyEnabledEl) {
+    const savedNotify = localStorage.getItem(NOTIFY_KEY) === "true";
+    notifyEnabledEl.checked = savedNotify && Notification.permission === "granted";
+
+    notifyEnabledEl.addEventListener("change", async () => {
+        if (!notifyEnabledEl.checked) {
+            localStorage.setItem(NOTIFY_KEY, "false");
+            return;
+        }
+
+        if (!("Notification" in window)) {
+            notifyEnabledEl.checked = false;
+            setStatus("Notifications not supported");
+            return;
+        }
+
+        const permission = 
+            Notification.permission === "granted"
+                ? "granted"
+                : await Notification.requestPermission();
+
+        const granted = permission === "granted";
+        notifyEnabledEl.checked = granted;
+        localStorage.setItem(NOTIFY_KEY, String(granted));
+        setStatus(granted ? "Notifications enabled" : "Notifications blocked");
+    });
 }
