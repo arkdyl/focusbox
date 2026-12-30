@@ -17,10 +17,10 @@ Live demo: https://arkdyl.github.io/focusbox/
 - **Themes:** Fixed top-right switcher with `Default`, `Catppuccin`, `Latte` and `Dracula` palettes applied on `body[data-theme]`, so both the page backdrop and `.box` stay in sync.
 - **Desktop notifications:** Optional checkbox using the Notification API to alert when a study or break session finishes.
 
-
 ## Running locally
 
 No installation is required. Clone the repository and open `index.html` in a browser (or serve the folder with any static HTTP server):
+Note: Opening `index.html` directly via `file://` works for the timer, but desktop notifications and permission prompts are more reliable over a local HTTP server (e.g. `python3 -m http.server` or Live Server).
 
 ```bash
 git clone https://github.com/arkdyl/focusbox.git
