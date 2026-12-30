@@ -19,7 +19,7 @@ const savedLast = localStorage.getItem("lastSession");
 const autoSwitchEl = document.getElementById("auto-switch");
 const themeButtons = document.querySelectorAll(".theme-btn[data-theme]");
 const THEME_KEY = "focusbox_theme";
-const ALLOWED_THEMES = ["default", "catpuccin", "latte", "dracula"];
+const ALLOWED_THEMES = ["default", "catppuccin", "latte", "dracula"];
 
 
 let mode = "work";
@@ -250,3 +250,4 @@ themeButtons.forEach((btn) => {
         applyTheme(btn.dataset.theme);
     });
 });
+
