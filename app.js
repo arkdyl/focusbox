@@ -22,7 +22,7 @@ const THEME_KEY = "focusbox_theme";
 const ALLOWED_THEMES = ["default", "catppuccin", "latte", "dracula"];
 const notifyEnabledEl = document.getElementById("notify-enabled");
 const NOTIFY_KEY = "focusbox_notify";
-
+const DURATIONS_KEY = "focusbox_durations";
 
 
 let mode = "work";
@@ -32,6 +32,19 @@ let durations = {
 };
 
 let timeLeft = durations[mode];
+
+const savedDurations = JSON.parse(localStorage.getItem(DURATIONS_KEY) || "null");
+if (savedDurations && savedDurations.work && savedDurations.break) {
+    durations.work = savedDurations.work * 60;
+    durations.break = savedDurations.break * 60;
+    inputWork.value = savedDurations.work;
+    inputBreak.value = savedDurations.break;
+    btnModeWork.textContent = `Study (${String(savedDurations.work).padStart(2, "0")}:00)`;
+    btnModeBreak.textContent = `Break (${String(savedDurations.break).padStart(2, "0")}:00)`;
+    timeLeft = durations[mode];
+    updateDisplay();
+}
+
 let intervalId = null;
 let completedSessions = 0;
 
@@ -121,6 +134,7 @@ btnApply.addEventListener("click", () => {
     const breakMin = Math.min(60, Math.max(1, Number(inputBreak.value) || 5));
     durations.work = workMin * 60;
     durations.break = breakMin * 60;
+    localStorage.setItem(DURATIONS_KEY, JSON.stringify({ work: workMin, break: breakMin }));
     btnModeWork.textContent = `Study (${String(workMin).padStart(2, "0")}:00)`;
     btnModeBreak.textContent = `Break (${String(breakMin).padStart(2, "0")}:00)`;
     resetTimer();
