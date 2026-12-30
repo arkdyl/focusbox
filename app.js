@@ -97,21 +97,6 @@ function setStatus(text) {
     if (statusEl) statusEl.textContent = text;
 }
 
-function playBeep() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "square";
-    osc.frequency.value = 520;
-    gain.gain.value = 0.05;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.22);
-}
-
 if (boxEl) {
     boxEl.addEventListener("mousemove", (e) => {
         const rect = boxEl.getBoundingClientRect();
